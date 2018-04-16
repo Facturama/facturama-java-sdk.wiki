@@ -21,7 +21,7 @@ Para crear el CFDI debemos contar con los CSD cargados
 Creacion de CFDI 3.3 
 
 ```.java
-com.Facturama.sdk_java.Models.Request.CfdiLite cfdi = createCfdi(facturama, currency);
+
 cfdi.setFolio("10");
 cfdi.setNameId(facturama.Catalogs().NameIds().get(1).getValue());
 cfdi.setCfdiType( CfdiType.Ingreso.getValue() );        
