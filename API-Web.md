@@ -65,3 +65,7 @@ Consulta tus facturas en cualquier momento mediante una palabra clave ó algun a
 facturama.Cfdis().List("Expresion en Software");
 facturama.Cfdis().ListFilterByRfc("ESO1202108R2");
 ```
+Envia tu CFDI por Email
+```.java
+facturama.Cfdis().SendEmail("example@.mx",CfdiService.InvoiceType.Issued, "7eo51BvzV-E16gBx3nnxfQ2");
+```
