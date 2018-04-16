@@ -15,4 +15,76 @@ Eliminar CSD
 ```.java
 facturama.Csd().Remove("AAA010101AAA");
 ```
+## CFDI 3.3
+Para crear el CFDI debemos contar con los CSD cargados 
 
+Creacion de CFDI 3.3 
+
+```.java
+com.Facturama.sdk_java.Models.Request.CfdiLite cfdi = createCfdi(facturama, currency);
+cfdi.setFolio("10");
+cfdi.setNameId(facturama.Catalogs().NameIds().get(1).getValue());
+cfdi.setCfdiType( CfdiType.Ingreso.getValue() );        
+cfdi.setPaymentForm( paymentForm.getValue() );
+cfdi.setPaymentMethod( paymentMethod.getValue() );
+cfdi.setCurrency(currency.getValue());     
+cfdi.setDate(dateFormat.format(date));            
+cfdi.setExpeditionPlace("78180");
+
+Receiver  receiver = new Receiver();
+receiver.setCfdiUse(facturama.Catalogs().CfdiUses("AAA010101AAA").get(0).getValue());
+receiver.setName("Receptor de Ejemplo");
+receiver.setRfc("ESO1202108R2");
+            
+Issuer issuer = new Issuer();
+issuer.setFiscalRegime(facturama.Catalogs().FiscalRegimens().get(0).getValue());
+issuer.setName("Emisor de Ejemplo");
+issuer.setRfc("AAA010101AAA");
+
+cfdi.setIssuer(issuer);
+cfdi.setReceiver(receiver);
+
+List<Item> lstItems = new ArrayList<>();
+Item item = new Item();
+item.setProductCode(facturama.Catalogs().ProductsOrServices("desarrollo").get(0).getValue());
+item.setUnitCode(facturama.Catalogs().Units("pieza").get(1).getValue());
+item.setUnit("Libra");
+item.setDescription("Descripción del Producto");
+item.setIdentificationNumber("010101-56");
+item.setQuantity(quantity);
+item.setDiscount( Math.round( discount * numberOfDecimals) / numberOfDecimals );
+item.setUnitPrice(Math.round( price* numberOfDecimals) / numberOfDecimals);
+item.setSubtotal(subtotal);
+lstItems.add(item);
+
+List<Tax> lstTaxes = new ArrayList<>(); 
+tax.setName("IVA");
+tax.setIsQuota(false);
+tax.setIsRetention(false);
+tax.setRate( 0.160000d );
+tax.setBase( Math.round(item.getSubtotal()  * numberOfDecimals) / numberOfDecimals );
+tax.setTotal( Math.round( (/*cambie el baseAmount*/tax.getBase() * tax.getRate()) * numberOfDecimals) / numberOfDecimals );                
+                
+lstTaxes.add(tax);
+
+item.setTaxes(lstTaxes);
+item.setTotal(item.getSubtotal() - item.getDiscount() + transfersAmount -  retentionsAmount);
+
+cfdi.setItems(lstItems);
+
+
+facturama.Cfdis.Create(cfdi);
+```
+Cancelación
+```.java
+facturama.Cfdis().Remove(cfdiCreated.getId());
+```
+Descarga de XML
+```.java
+String filePath = "factura"+cfdiCreated.getComplement().getTaxStamp().getUuid();
+facturama.Cfdis().SaveXml(filePath+".xml", cfdiCreated.getId());
+```
+Consultar facturas creadas
+```.java
+facturama.Cfdis().List("Expresion en Software");
+```
