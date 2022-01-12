@@ -52,7 +52,7 @@ facturama.Cfdis().Create(cfdi);
 ```
 Cancelación 
  ```java
- facturama.Cfdis().Remove(cfdiCreated.getId());
+ facturama.Cfdis().Remove(cfdiCreated.getId(),"issued","01","7eo51BvzV-E16gBx3nnxfQ2");
 ```
 Descarga en el formato deseado xml, html ó pdf
  ```java
