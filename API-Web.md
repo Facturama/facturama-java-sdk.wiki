@@ -70,7 +70,7 @@ Envia tu CFDI por Email
 facturama.Cfdis().SendEmail("example@.mx",CfdiService.InvoiceType.Issued, "7eo51BvzV-E16gBx3nnxfQ2");
 ```
 
-## CFDI 4.0 
+## CFDI 4.0 - tipo Ingreso
 Crear un objeto de tipo CFDI
  ```java
  com.Facturama.sdk_java.Models.Request.Cfdi cfdi = new com.Facturama.sdk_java.Models.Request.Cfdi();
