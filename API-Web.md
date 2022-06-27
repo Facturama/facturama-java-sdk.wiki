@@ -125,3 +125,31 @@ Metodo para probar CFDI 4.0
  ```java
 facturama.Cfdis().Create3(cfdi);
 ```
+
+## Buscar CFDi por tipo y OrderNumber
+
+```java
+// Primer ejemplo, solo dos datos en consulta.
+   List<CfdiSearchResult> lstCfdiByOrderNumber = facturama.Cfdis().ListFilterByOrderNumber(CfdiService.InvoiceType.Issued, "050408");
+   System.out.println("Se el Id de la factura: " + lstCfdiByOrderNumber.get(0).getId());
+
+
+
+// segundo ejemplo, multiples datos en consulta.
+
+int FolioIni=-1;
+int FolioFin=-1;
+String Rfc="OÑO120726RX3";
+String taxEntityName= null;
+String dateStart=null;
+String dateEnd=null;
+String idBranch=null;
+String serie=null;
+CfdiService.CfdiStatus status = CfdiService.CfdiStatus.all;
+String OrderNumber= "050408";
+        
+List<CfdiSearchResult> lstCfdiByOrderNumber2 = facturama.Cfdis().List(FolioIni, FolioFin, Rfc, taxEntityName, dateStart, dateEnd, idBranch, serie, status, type, OrderNumber);
+ System.out.println("Se obtiene la lista de facturas: " + lstCfdiByOrderNumber2.get(0).getId());
+
+```
+
