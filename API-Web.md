@@ -103,7 +103,7 @@ Crear un objeto de tipo CFDI
  item.setUnitPrice(50.00);
  item.setQuantity(2.00);
  item.setSubtotal(100.00);
- item.setObjetoImp("02"); // Nuevo elemento
+ item.setTaxObject("02"); // Nuevo elemento
  
  List<Tax> lstTaxes = new ArrayList<>();
    
